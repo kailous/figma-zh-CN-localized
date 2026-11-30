@@ -20,7 +20,7 @@ PROJECT_ROOT = os.path.dirname(
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
-from sync import decompress_brotli  # noqa: E402
+from sync import sync_local_pack  # noqa: E402
 
 DEFAULT_PAGES = [
     "https://www.figma.com/",
@@ -153,14 +153,15 @@ def download_and_sync(variant_info, repo_dir):
 
     try:
         os.makedirs(dest_dir, exist_ok=True)
-        req = urllib.request.Request(url, headers=DEFAULT_HEADERS)
+        headers = dict(DEFAULT_HEADERS, **{"Accept-Encoding": "br"})
+        req = urllib.request.Request(url, headers=headers)
         with urllib.request.urlopen(req, timeout=60) as resp:
             data = resp.read()
 
         with open(tmp_br, "wb") as f:
             f.write(data)
 
-        decompress_brotli(tmp_br, tmp_json)
+        sync_local_pack(tmp_br, tmp_br, tmp_json)
         with open(tmp_json, "r", encoding="utf-8") as f:
             en_data = json.load(f)
 
