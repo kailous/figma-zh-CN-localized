@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "figma_app": {
+      "prefix": "figma_app",
+      "hash": "eccce639a2835467",
+      "url": "https://www.figma.com/webpack-artifacts/assets/figma_app-eccce639a2835467.min.en.json.br",
+      "source_page": "https://www.figma.com/community"
+    }
+  },
+  "updated_at": "2026-11-30 04:56:55 UTC"
+}
