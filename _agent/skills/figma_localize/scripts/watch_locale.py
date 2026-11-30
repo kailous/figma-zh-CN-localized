@@ -7,6 +7,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -84,7 +85,6 @@ def detect_variants(pages, cookie=""):
                 "https://www.figma.com/webpack-artifacts/assets/"
                 f"{prefix}-{asset_hash}.min.en.json.br"
             )
-            # 同一变体若出现多次，保留最后一次匹配结果
             detected[prefix] = {
                 "prefix": prefix,
                 "hash": asset_hash,
@@ -93,6 +93,24 @@ def detect_variants(pages, cookie=""):
             }
 
     return detected, errors
+
+
+def fetch_variants_from_github(repo, branch="main", timeout=15):
+    """从 GitHub 仓库的 .github/locale-watch-state.json 读取云端检测结果。"""
+    state_url = (
+        f"https://raw.githubusercontent.com/{repo}/{branch}/"
+        f".github/locale-watch-state.json?t={int(time.time())}"
+    )
+    req = urllib.request.Request(
+        state_url,
+        headers={"User-Agent": DEFAULT_HEADERS["User-Agent"], "Cache-Control": "no-cache"},
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    variants = data.get("variants") if isinstance(data, dict) else None
+    if not isinstance(variants, dict):
+        return {}, [f"{state_url}: 状态文件格式无效"]
+    return variants, []
 
 
 def load_state(state_file):
@@ -123,18 +141,18 @@ def pick_primary_variant(variants):
     return None
 
 
-def download_and_sync(variant_info):
-    """下载指定变体 .br 包并写入 lang/en_latest.json(.br)。"""
-    dest_dir = os.path.join(PROJECT_ROOT, "lang")
+def download_and_sync(variant_info, repo_dir):
+    """下载指定变体 .br 包并写入 <repo_dir>/lang/en_latest.json(.br)。"""
+    dest_dir = os.path.join(repo_dir, "lang")
     dest_br = os.path.join(dest_dir, "en_latest.json.br")
     dest_json = os.path.join(dest_dir, "en_latest.json")
-    os.makedirs(dest_dir, exist_ok=True)
 
     url = variant_info["url"]
     tmp_br = dest_br + ".tmp"
     tmp_json = dest_json + ".tmp"
 
     try:
+        os.makedirs(dest_dir, exist_ok=True)
         req = urllib.request.Request(url, headers=DEFAULT_HEADERS)
         with urllib.request.urlopen(req, timeout=60) as resp:
             data = resp.read()
@@ -152,14 +170,17 @@ def download_and_sync(variant_info):
     except Exception as e:
         for p in (tmp_br, tmp_json):
             if os.path.exists(p):
-                os.remove(p)
+                try:
+                    os.remove(p)
+                except OSError:
+                    pass
         return False, 0, str(e)
 
 
-def count_pending_keys():
+def count_pending_keys(repo_dir):
     """对比 lang/en_latest.json 与 lang/zh.json，统计待翻译新增字段数。"""
-    en_path = os.path.join(PROJECT_ROOT, "lang", "en_latest.json")
-    zh_path = os.path.join(PROJECT_ROOT, "lang", "zh.json")
+    en_path = os.path.join(repo_dir, "lang", "en_latest.json")
+    zh_path = os.path.join(repo_dir, "lang", "zh.json")
     if not (os.path.isfile(en_path) and os.path.isfile(zh_path)):
         return None
     try:
@@ -259,6 +280,26 @@ def main():
         help="状态记录文件路径",
     )
     parser.add_argument(
+        "--repo-dir",
+        default=PROJECT_ROOT,
+        help="本地项目根目录（用于 --sync 写入 lang/en_latest.json）",
+    )
+    parser.add_argument(
+        "--from-github",
+        action="store_true",
+        help="从 GitHub 仓库的 .github/locale-watch-state.json 读取最新状态（无需本地 FIGMA_COOKIE）",
+    )
+    parser.add_argument(
+        "--github-repo",
+        default="kailous/figma-zh-CN-localized",
+        help="配合 --from-github 使用的 GitHub 仓库（owner/repo）",
+    )
+    parser.add_argument(
+        "--github-branch",
+        default="main",
+        help="配合 --from-github 使用的分支名",
+    )
+    parser.add_argument(
         "--pages",
         nargs="+",
         help="覆盖默认扫描的 Figma 页面 URL 列表",
@@ -290,24 +331,33 @@ def main():
     )
     args = parser.parse_args()
 
-    pages_env = os.environ.get("FIGMA_WATCH_PAGES", "").strip()
-    if args.pages:
-        pages = args.pages
-    elif pages_env:
-        pages = pages_env.split()
-    elif args.cookie:
-        pages = AUTH_PAGES + DEFAULT_PAGES
+    if args.from_github:
+        try:
+            detected, errors = fetch_variants_from_github(
+                args.github_repo, branch=args.github_branch
+            )
+        except Exception as e:
+            detected, errors = {}, [f"读取 GitHub 状态失败: {e}"]
     else:
-        pages = DEFAULT_PAGES
+        pages_env = os.environ.get("FIGMA_WATCH_PAGES", "").strip()
+        if args.pages:
+            pages = args.pages
+        elif pages_env:
+            pages = pages_env.split()
+        elif args.cookie:
+            pages = AUTH_PAGES + DEFAULT_PAGES
+        else:
+            pages = DEFAULT_PAGES
 
-    detected, errors = detect_variants(pages, cookie=args.cookie)
+        detected, errors = detect_variants(pages, cookie=args.cookie)
+
     for err in errors:
         print(f"⚠️ 抓取失败: {err}", file=sys.stderr)
 
     if not detected:
         print(
-            "❌ 未从 Figma 页面检测到 figma_app 语言包链接。"
-            + ("" if args.cookie else "（公开页当前不再内联 figma_app 地址，请配置 FIGMA_COOKIE 后探测 /files/recent）")
+            "❌ 未检测到 figma_app 语言包链接。"
+            + ("" if (args.cookie or args.from_github) else "（公开页当前不再内联 figma_app 地址，请配置 FIGMA_COOKIE 后探测 /files/recent）")
         )
         write_github_output({"found": "false", "changed": "false"})
         sys.exit(0 if errors else 1)
@@ -330,7 +380,20 @@ def main():
         mark = "🆕" if any(c[0] == key for c in changes) else "✅"
         print(f"  {mark} {label}: {info['url']}")
 
-    if not changes:
+    primary = pick_primary_variant(detected)
+    synced_url = prev_state.get("synced_url")
+    should_sync = (
+        args.sync and not args.dry_run and primary
+        and (
+            primary["url"] != synced_url
+            or not all(
+                os.path.isfile(os.path.join(args.repo_dir, "lang", filename))
+                for filename in ("en_latest.json", "en_latest.json.br")
+            )
+        )
+    )
+
+    if not changes and not should_sync:
         print("😴 所有已捕获变体均无更新。")
         write_github_output({
             "found": "true",
@@ -341,18 +404,17 @@ def main():
         })
         return
 
-    primary = pick_primary_variant(detected)
     sync_ok = False
     pending_count = None
+    sync_err = None
 
-    changed_keys = {c[0] for c in changes}
-    en_latest_exists = os.path.isfile(os.path.join(PROJECT_ROOT, "lang", "en_latest.json"))
-    if args.sync and not args.dry_run and primary and (primary["prefix"] in changed_keys or not en_latest_exists):
+    if should_sync:
         print(f"\n⬇️ 正在同步主语言包: {primary['url']}")
-        sync_ok, total_keys, sync_err = download_and_sync(primary)
+        sync_ok, total_keys, sync_err = download_and_sync(primary, args.repo_dir)
         if sync_ok:
-            pending_count = count_pending_keys()
-            print(f"  ✅ 已更新 lang/en_latest.json（共 {total_keys} 个 key，待翻译新增 {pending_count} 个）")
+            synced_url = primary["url"]
+            pending_count = count_pending_keys(args.repo_dir)
+            print(f"  ✅ 已更新 {os.path.join(args.repo_dir, 'lang', 'en_latest.json')}（共 {total_keys} 个 key，待翻译新增 {pending_count} 个）")
         else:
             print(f"  ❌ 同步失败: {sync_err}", file=sys.stderr)
 
@@ -375,20 +437,26 @@ def main():
     plain_body = "\n\n".join(plain_lines)
     title = "Figma 官方语言包已更新"
 
-    if not args.dry_run:
+    if not args.dry_run and (changes or sync_ok):
         new_variants = dict(prev_variants)
         new_variants.update(detected)
-        save_state(args.state_file, {"variants": new_variants, "updated_at": now_utc})
+        new_state = {"variants": new_variants, "updated_at": now_utc}
+        if synced_url:
+            new_state["synced_url"] = synced_url
+        save_state(args.state_file, new_state)
 
         if args.notify_macos and sys.platform == "darwin":
-            first_key, _, first_cur = changes[0]
+            first_key, _, first_cur = changes[0] if changes else (primary["prefix"], None, primary)
             subtitle = VARIANT_LABELS.get(first_key, first_key)
-            msg = f"新 hash: {first_cur['hash']}"
-            if pending_count is not None:
-                msg += f"（待翻译 {pending_count} 项）"
+            if sync_ok:
+                msg = f"已下载新包 {first_cur['hash']}（待翻译 {pending_count} 项）"
+            elif sync_err:
+                msg = f"发现新包 {first_cur['hash']}，自动同步失败，请在终端手动同步"
+            else:
+                msg = f"新 hash: {first_cur['hash']}"
             notify_macos(title, subtitle, msg)
 
-        if args.webhook_url:
+        if args.webhook_url and changes:
             try:
                 status = send_webhook(
                     args.webhook_url,
@@ -403,7 +471,7 @@ def main():
 
     write_github_output({
         "found": "true",
-        "changed": "true",
+        "changed": "true" if changes else "false",
         "changed_variants": ",".join(c[0] for c in changes),
         "primary_url": primary["url"] if primary else "",
         "stable_url": detected.get("figma_app", {}).get("url", ""),

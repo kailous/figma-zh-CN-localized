@@ -28,16 +28,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: 安装 brotli 工具
-        shell: bash
-        run: |
-          set -euo pipefail
-          if ! command -v brotli >/dev/null 2>&1; then
-            sudo apt-get update
-            sudo apt-get install -y brotli
-          fi
-
-      - name: 检测并同步最新语言包
+      - name: 检测最新语言包版本（仅记录状态与通知）
         id: watch
         shell: bash
         env:
@@ -48,32 +39,25 @@ jobs:
         run: |
           set -euo pipefail
           python3 _agent/skills/figma_localize/scripts/watch_locale.py \
-            --state-file .github/locale-watch-state.json \
-            --sync
+            --state-file .github/locale-watch-state.json
 
-      - name: 提交语言包与状态更新
+      - name: 提交状态文件更新
         if: steps.watch.outputs.changed == 'true'
         shell: bash
         env:
           TARGET_BRANCH: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          paths=(
-            .github/locale-watch-state.json
-            lang/en_latest.json
-            lang/en_latest.json.br
-          )
-
-          git status --short -- "${paths[@]}"
-          if [[ -z "$(git status --porcelain -- "${paths[@]}")" ]]; then
-            echo "没有需要提交的变更"
+          git status --short -- .github/locale-watch-state.json
+          if [[ -z "$(git status --porcelain -- .github/locale-watch-state.json)" ]]; then
+            echo "状态文件无变更"
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add --all -- "${paths[@]}"
-          git commit -m "chore: update figma locale assets (${{ steps.watch.outputs.changed_variants }})"
+          git add -- .github/locale-watch-state.json
+          git commit -m "chore: record figma locale update (${{ steps.watch.outputs.changed_variants }})"
 
           branch="${TARGET_BRANCH:-$(git rev-parse --abbrev-ref HEAD)}"
           git pull --rebase origin "$branch"
@@ -88,7 +72,7 @@ jobs:
         run: |
           set -euo pipefail
           title="Figma 官方语言包已更新 (${{ steps.watch.outputs.changed_variants }})"
-          body=$(printf '%s\n\n_本 Issue 由 **check-figma-locale** 工作流自动创建。_\n' "${SUMMARY_MD}")
+          body=$(printf '%s\n\n_本 Issue 由 **check-figma-locale** 工作流自动创建，云端仅记录版本并通知，由本地脚本下载同步。_\n' "${SUMMARY_MD}")
           gh api --method POST -H "Accept: application/vnd.github+json" \
             "/repos/${GITHUB_REPOSITORY}/issues" \
             -f title="$title" -f body="$body" >/dev/null
