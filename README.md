@@ -38,13 +38,23 @@ _agent/
   skills/figma_localize/
     SKILL.md          # Agent 维护规则、术语表和质量要求
     agents/           # Codex Skill 列表和触发提示元数据
-    scripts/          # 同步、对比、校验、合并工具
+    scripts/          # 监视、同步、对比、校验、合并工具
   workflows/
     localize.md       # Agent 更新工作流
 
+.github/
+  workflows/
+    check-figma-locale.yml  # 每 30 分钟检测语言包更新并自动同步/通知
+
 help/                 # 使用配置教程
-UserScript/           # 旧版用户脚本方案
 ```
+
+## 监视官方语言包更新
+
+仓库提供云端 GitHub Actions 与本地 macOS 双保险监视脚本 `_agent/skills/figma_localize/scripts/watch_locale.py`，同时跟踪稳定版 (`figma_app`)、Beta (`figma_app_beta`) 与 Rspack (`figma_app__rspack`) 三种变体。
+
+- **云端 GitHub Actions**：在仓库 `Settings → Secrets and variables → Actions` 中添加 `FIGMA_COOKIE`（用于抓取 `/files/recent` 中的最新 hash）和可选的 `LOCALE_WEBHOOK_URL`（支持 Bark、Telegram、企业微信、飞书、钉钉或通用 JSON Webhook）。
+- **本地 macOS 定时/手动检测**：运行 `python3 _agent/skills/figma_localize/scripts/watch_locale.py --sync --notify-macos`（配合环境变量 `FIGMA_COOKIE` 与 `FIGMA_WEBHOOK_URL`）。
 
 ## 更新方式
 
