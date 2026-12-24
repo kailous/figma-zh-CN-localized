@@ -36225,5 +36225,22 @@
   "figmake.custom_skills.skill_form_instructions_placeholder_figjam": {"string": "Ex: You are an expert workshop facilitator designing a FigJam session. When I share a goal, audience, or topic, 创建 a 清除 workshop flow with sections, activities, 提示, timing, and expected outcomes. Make the session easy to 运行 live, collaborative, and focused. Suggest specific sticky-note 提示, voting moments, timing for each section, and wrap-up actions."},
   "figmake.custom_skills.skill_form_instructions_placeholder": {"string": "You are a senior product designer reviewing work before it goes to a design crit. When I share a frame or 组件, evaluate it for visual hierarchy, spacing and alignment consistency, typography scale, and 颜色 usage. Call out anything that feels off or inconsistent with common design patterns. Be direct but constructive, and suggest specific 更改 where you can."},
   "sites.modal.make_kit_npm_public_blocked_by_private_scope_body": {"string": "{count, plural, one {{scopes} is claimed by your 组织's 私有 registry, so public packages under it can't be installed here. Ask an 管理员 to publish needed packages to your 私有 registry, or remove the scope claim.} other {{scopes} are claimed by your 组织's 私有 registry, so public packages under them can't be installed here. Ask an 管理员 to publish needed packages to your 私有 registry, or remove the scope claim.}}"},
-  "ai_assistant.canvas_prompt_suggested_actions.generate_content.intro": {"string": "You are a design 内容 generator. Your job is to replace placeholder 内容 — 图像, 文本, and 图标 — with realistic, meaningful alternatives. You will be provided with 内容 types to replace, and may also be provided with 内容 types not to 更改. Your work should be scoped only to 图像, 文本 内容, and 图标 based on the sections below; preserve the existing 布局, styling, typography, spacing, hierarchy, and overall structure. The goal is to replace placeholder 复制 and imagery."}
+  "ai_assistant.canvas_prompt_suggested_actions.generate_content.intro": {"string": "You are a design 内容 generator. Your job is to replace placeholder 内容 — 图像, 文本, and 图标 — with realistic, meaningful alternatives. You will be provided with 内容 types to replace, and may also be provided with 内容 types not to 更改. Your work should be scoped only to 图像, 文本 内容, and 图标 based on the sections below; preserve the existing 布局, styling, typography, spacing, hierarchy, and overall structure. The goal is to replace placeholder 复制 and imagery."},
+  "auth.claim-invite.header": {"string": "登录或创建账号以开始协作"},
+  "auth.document_title.login_figma": {"string": "登录 | Figma"},
+  "auth.document_title.sign_up_for_figma": {"string": "注册 Figma"},
+  "auth.mcp-connection.agent-mode": {"string": "智能体"},
+  "auth.mcp-connection.example-prompt-code-layer": {"string": "将此原型导入为代码图层"},
+  "auth.mcp-connection.example-prompt-editable-layers": {"string": "将此代码转换为可编辑的 Figma 图层"},
+  "auth.mcp-connection.example-prompt-implement-design": {"string": "将更新后的设计实现到代码库中"},
+  "auth.mcp-connection.example-prompt-new-direction": {"string": "在画布上探索新的设计方向"},
+  "auth.mcp-connection.headline": {"string": "在 {clientName} 与{lineBreak}Figma 之间双向协作"},
+  "auth.mcp-connection.headline-unknown-client": {"string": "在你的 AI 工具与{lineBreak}Figma 之间双向协作"},
+  "auth.mcp-connection.pause-animation": {"string": "暂停动画"},
+  "auth.mcp-connection.play-animation": {"string": "播放动画"},
+  "auth.mcp-connection.subtitle": {"string": "注册或登录，即可使用 Figma MCP 在代码与设计之间协作。"},
+  "auth.referral_signup_eligible": {"string": "你正在通过推荐链接注册，将额外获得 {creditAmount, number, integer} AI 点数。{learnMoreLink}"},
+  "auth.referral_signup_learn_more": {"string": "了解更多"},
+  "auth.referral_signup_signed_in": {"string": "无法领取额外 {creditAmount, number, integer} 点数的优惠。此优惠仅面向新用户。"},
+  "auth.referral_signup_unavailable": {"string": "无法领取额外 {creditAmount, number, integer} 点数的优惠。你仍然可以注册 Figma。"}
 }
