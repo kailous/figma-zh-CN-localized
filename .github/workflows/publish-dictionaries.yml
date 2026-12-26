@@ -1,0 +1,30 @@
+name: Publish FigCN dictionaries
+on:
+  push:
+    branches: [main]
+    paths: ['lang/plugins.json', 'lang/plugin-history.json', 'lang/fonts.json']
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+permissions:
+  contents: write
+concurrency: publish-figcn-dictionaries
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - run: node scripts/tests/github-release.mjs
+      - run: node scripts/publish-dictionaries.mjs
+        env:
+          FIGCN_QUEUE_READER: ${{ secrets.FIGCN_QUEUE_READER }}
+      - name: Publish verified dictionaries to main
+        run: |
+          git add lang/manifest.json lang/plugins.json lang/plugin-history.json lang/fonts.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish reviewed FigCN dictionaries'
+          git push origin HEAD:main
