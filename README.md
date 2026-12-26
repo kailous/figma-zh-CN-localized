@@ -2,9 +2,11 @@
 
 # figma-zh-CN-localized
 
-Figma 原生中文语言包。
+这里维护 Figma 主界面的中文语言包，以及 FigCN 使用的插件和字体词典。
 
-项目的核心产物只有一个稳定地址：
+## 主界面语言包
+
+中文语言包的下载地址保持不变。
 
 ```text
 https://kailous.github.io/figma-zh-CN-localized/lang/zh.json
@@ -26,10 +28,22 @@ Surge 规则示例：
 
 也可以使用自制工具 [FigCN](https://github.com/kailous/FigCN)。
 
+## FigCN 插件与字体词典
+
+在 [FigCN](https://figcn.rainforest.org.cn/) 的「设置 → 效率增强」中开启「中文搜插件」，输入「斜切」即可查找 Skew。已收录的插件会显示中英文名称和中文卡片简介。插件内部界面保持原样。仅重定向主语言包不会启用这些功能。
+
+- [查看或提交插件](https://figcn.rainforest.org.cn/plugins.html) · [查看或提交字体](https://figcn.rainforest.org.cn/figma-chinese-fonts.html)
+- 审核通过的词条由 [GitHub Actions](.github/workflows/publish-dictionaries.yml) 提交到本仓库。官网校验后分发，FigCN 4.1.4 起会自动检查插件词典更新。
+- 集成时可从[词典清单](https://figcn.rainforest.org.cn/data/manifest.json)读取版本和 SHA-256，使用官网的[插件词典](https://figcn.rainforest.org.cn/data/plugins.json)和[字体词典](https://figcn.rainforest.org.cn/data/fonts.json)地址。
+
 ## 目录说明
 
 ```text
 lang/
+  plugins.json        # 插件中英文名、作者、卡片简介和搜索词
+  plugin-history.json # 插件词条发布、修改和撤回记录
+  fonts.json          # 字体别名和拼音
+  manifest.json       # 上述三个文件的版本、更新时间和校验值
   zh.json             # 公开发布的中文语言包，路径保持稳定
   en_latest.json      # 最近一次同步的 Figma 英文包
   en_latest.json.br   # 最近一次同步的英文源包副本
