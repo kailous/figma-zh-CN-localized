@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "version": 1,
+  "updated_at": "2026-12-26T08:44:28.829Z",
+  "dictionaries": {
+    "plugins.json": {
+      "version": 1,
+      "updated_at": "2026-12-26T08:44:28.824Z",
+      "sha256": "72c67abead2d898c767e1dd85751b5e8c73b22dfb1f770979f9e5c96ea75a149"
+    },
+    "plugin-history.json": {
+      "version": 1,
+      "updated_at": "2026-12-26T08:44:28.829Z",
+      "sha256": "fa6cf622dabe0270a88385e32cc9a6b3f172f549f48d04c510ec12ac7b017c42"
+    },
+    "fonts.json": {
+      "version": 1,
+      "updated_at": "2026-12-26T08:44:28.829Z",
+      "sha256": "e60ac80071d6b47241f4b73afa6c00d02ea5fec0007045ad1a5108b90fd0ece9"
+    }
+  }
+}

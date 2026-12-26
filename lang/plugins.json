@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "version": "c9b816546681fa5db11b3f758e9cf5b45b76cca5c5a0aedaed34751378a15c3a",
+  "plugins": {
+    "1026141971534783843": {
+      "zh": "三维波浪",
+      "name": "3D Wave: Soften everything like fabric",
+      "creator": "NOWORK",
+      "shortZh": "为设计添加三维波浪效果。",
+      "tagline": "New Effect with Figma! Make Everything into 3D Wave!",
+      "keywords": [
+        "波浪",
+        "布料",
+        "三维效果"
+      ],
+      "revision": 1
+    },
+    "1219749104610050886": {
+      "zh": "斜切",
+      "name": "Skew",
+      "creator": "Microsoft",
+      "shortZh": "沿水平和垂直方向斜切图层，每个方向可调至 ±90°。",
+      "tagline": "A simple tool to skew layers up to ±90° in each axis.",
+      "keywords": [
+        "倾斜",
+        "变形",
+        "水平斜切",
+        "垂直斜切"
+      ],
+      "revision": 1
+    },
+    "1485107140234441574": {
+      "zh": "Phosphor 图标",
+      "name": "Phosphor Icons",
+      "creator": "sherotree",
+      "shortZh": "快速查找开源图标。",
+      "tagline": "Find open source icons in seconds",
+      "keywords": [
+        "开源图标",
+        "图标搜索",
+        "图标查找"
+      ],
+      "revision": 1
+    },
+    "731310036968334777": {
+      "zh": "无障碍助手",
+      "name": "Accessibility Assistant",
+      "creator": "Microsoft",
+      "shortZh": "为布局添加屏幕阅读器朗读内容，并设置焦点顺序。",
+      "tagline": "Add reader output and focus order to your layout",
+      "keywords": [
+        "屏幕阅读器",
+        "焦点顺序",
+        "无障碍标注"
+      ],
+      "revision": 1
+    },
+    "735098390272716381": {
+      "zh": "图标库",
+      "name": "Iconify",
+      "creator": "Iconify",
+      "shortZh": "汇集热门开源图标集，也包含表情符号。",
+      "tagline": "All popular open source icon sets in one plugin. Emojis too.",
+      "keywords": [
+        "图标",
+        "开源图标",
+        "表情符号"
+      ],
+      "revision": 1
+    },
+    "738454987945972471": {
+      "zh": "Unsplash 图片插入",
+      "name": "Unsplash",
+      "creator": "Unsplash",
+      "shortZh": "将 Unsplash 上的精美图片插入设计稿。",
+      "tagline": "Insert beautiful images from Unsplash into your designs.",
+      "keywords": [
+        "Unsplash 图片",
+        "免费图片",
+        "背景图片",
+        "照片素材",
+        "占位图片"
+      ],
+      "revision": 1
+    },
+    "788830704169694737": {
+      "zh": "平滑阴影",
+      "name": "SmoothShadow",
+      "creator": "Philipp Brumm",
+      "shortZh": "制作更平滑的阴影。",
+      "tagline": "As seen on https://brumm.af/shadows and Twitter: SmoothShadow is now a Figma plugin! To recap:",
+      "keywords": [
+        "平滑阴影",
+        "曲线",
+        "缓动",
+        "效果",
+        "偏移",
+        "阴影"
+      ],
+      "revision": 1
+    },
+    "809860933081065308": {
+      "zh": "Lottie 交互动画导出",
+      "name": "LottieFiles - Discover, Create & Export Lottie animations",
+      "creator": "LottieFiles",
+      "shortZh": "将 Figma 原型交互导出为可用于网页、iOS、Android 等平台的 dotLottie 交互动画，无需重新制作或使用新工具。",
+      "tagline": "Your Figma prototype interactions now export as production-ready interactive animations. One dotLottie file that works across web, iOS, Android and more. No rebuilding. No new tool.",
+      "keywords": [
+        "动画",
+        "交互",
+        "原型导出",
+        "Lottie动画",
+        "矢量图"
+      ],
+      "revision": 2
+    }
+  }
+}
