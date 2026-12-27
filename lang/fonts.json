@@ -166,7 +166,8 @@
     "ZiHunBianTaoTi": "字魂扁桃体",
     "ZiHunDaHei": "字魂大黑",
     "ZHDWCTT_T": "字魂动物餐厅体",
-    "Fontquan-XinYiJiXiangSong": "字体圈欣意吉祥宋"
+    "Fontquan-XinYiJiXiangSong": "字体圈欣意吉祥宋",
+    "ShouShuti": "手书体"
   },
   "pinyin": {
     "PingFang SC": "pingfang pf",
@@ -283,6 +284,7 @@
     "ZiHunBianTaoTi": "zihunbiantaoti zhbt zihun zh",
     "ZiHunDaHei": "zihundahei zhdh zihun zh",
     "ZHDWCTT_T": "zihundongwucantingti zhdwctt",
-    "Fontquan-XinYiJiXiangSong": "zitiquanxinyijixiangsong ztqxyjxs"
+    "Fontquan-XinYiJiXiangSong": "zitiquanxinyijixiangsong ztqxyjxs",
+    "ShouShuti": "shoushuti sst"
   }
 }
