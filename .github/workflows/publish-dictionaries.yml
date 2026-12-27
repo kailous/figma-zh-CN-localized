@@ -13,7 +13,7 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@v6
       - run: node scripts/tests/github-release.mjs
@@ -28,3 +28,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Publish reviewed FigCN dictionaries'
           git push origin HEAD:main
+      - name: Verify website manifest and dictionary checksums
+        run: node scripts/verify-website.mjs
+        env:
+          FIGCN_QUEUE_READER: ${{ secrets.FIGCN_QUEUE_READER }}
