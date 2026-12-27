@@ -220,6 +220,24 @@
           "布局设计"
         ]
       }
+    },
+    {
+      "id": "1266663542116780385",
+      "revision": 1,
+      "state": "published",
+      "record": {
+        "zh": "3D 形状",
+        "name": "Shapes 3D",
+        "creator": "Ren Yi",
+        "shortZh": "将矢量图形转换为酷炫的 3D 效果。",
+        "tagline": "Create cool 3D effects from vectors",
+        "keywords": [
+          "3D效果",
+          "矢量图形",
+          "立体形状",
+          "三维设计"
+        ]
+      }
     }
   ]
 }

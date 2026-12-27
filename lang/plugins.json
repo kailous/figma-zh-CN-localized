@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "b639f447d310ecbc82441bba9217e654c6bf7e2dc2bf4e07da1be2041fcbde89",
+  "version": "134f1337d9a66a0bd73b3ff87aa7d0e54d2656cfd6b77d493a28b876ebb7739d",
   "plugins": {
     "1026141971534783843": {
       "zh": "三维波浪",
@@ -141,6 +141,20 @@
         "图片",
         "图标",
         "布局设计"
+      ],
+      "revision": 1
+    },
+    "1266663542116780385": {
+      "zh": "3D 形状",
+      "name": "Shapes 3D",
+      "creator": "Ren Yi",
+      "shortZh": "将矢量图形转换为酷炫的 3D 效果。",
+      "tagline": "Create cool 3D effects from vectors",
+      "keywords": [
+        "3D效果",
+        "矢量图形",
+        "立体形状",
+        "三维设计"
       ],
       "revision": 1
     }
