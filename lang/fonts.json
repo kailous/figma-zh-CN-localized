@@ -168,7 +168,8 @@
     "ZHDWCTT_T": "字魂动物餐厅体",
     "Fontquan-XinYiJiXiangSong": "字体圈欣意吉祥宋",
     "ShouShuti": "手书体",
-    "HuoshanYunsong": "火山字型 云松"
+    "HuoshanYunsong": "火山字型 云松",
+    "zihunjianqishoushu_T": "字魂剑气手书(商用需授权)"
   },
   "pinyin": {
     "PingFang SC": "pingfang pf",
@@ -287,6 +288,7 @@
     "ZHDWCTT_T": "zihundongwucantingti zhdwctt",
     "Fontquan-XinYiJiXiangSong": "zitiquanxinyijixiangsong ztqxyjxs",
     "ShouShuti": "shoushuti sst",
-    "HuoshanYunsong": "huoshanzixingyunsong hszxys"
+    "HuoshanYunsong": "huoshanzixingyunsong hszxys",
+    "zihunjianqishoushu_T": "zihunjianqishoushu(shangyongxushouquan) zhjqss(syxsq)"
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": 3,
-  "updated_at": "2026-12-27T08:55:45.206Z",
+  "version": 4,
+  "updated_at": "2026-12-27T08:57:15.827Z",
   "dictionaries": {
     "plugins.json": {
       "version": 1,
@@ -14,9 +14,9 @@
       "sha256": "fa6cf622dabe0270a88385e32cc9a6b3f172f549f48d04c510ec12ac7b017c42"
     },
     "fonts.json": {
-      "version": 3,
-      "updated_at": "2026-12-27T08:55:45.201Z",
-      "sha256": "efb7b183a5f35b99d9e7ce6ef62c6430b8eaf281d65b3165a2df9c9ceb61b8db"
+      "version": 4,
+      "updated_at": "2026-12-27T08:57:15.818Z",
+      "sha256": "1fbdca80ec8f0258aafc690b20e7d57c2b58a7475d7da1549330b7e0fb56e0bd"
     }
   }
 }
