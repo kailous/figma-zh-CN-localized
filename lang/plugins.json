@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "134f1337d9a66a0bd73b3ff87aa7d0e54d2656cfd6b77d493a28b876ebb7739d",
+  "version": "74aca6989db551a6ac7fe8b65d1bcc57807ad76d012daa41c6e8386aa4727e4e",
   "plugins": {
     "1026141971534783843": {
       "zh": "三维波浪",
@@ -155,6 +155,21 @@
         "矢量图形",
         "立体形状",
         "三维设计"
+      ],
+      "revision": 1
+    },
+    "814345141907543603": {
+      "zh": "SVG 导出",
+      "name": "SVG Export",
+      "creator": "Hamish",
+      "shortZh": "使用预设控制 SVG 导出的各个方面，并通过 SVGO 优化文件大小。",
+      "tagline": "Export tiny SVG files and control every aspect of how they're exported with presets. Powered by svgo",
+      "keywords": [
+        "SVG 导出",
+        "SVG 优化",
+        "导出预设",
+        "精灵图",
+        "SVGO 优化"
       ],
       "revision": 1
     }

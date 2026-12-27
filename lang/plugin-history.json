@@ -238,6 +238,25 @@
           "三维设计"
         ]
       }
+    },
+    {
+      "id": "814345141907543603",
+      "revision": 1,
+      "state": "published",
+      "record": {
+        "zh": "SVG 导出",
+        "name": "SVG Export",
+        "creator": "Hamish",
+        "shortZh": "使用预设控制 SVG 导出的各个方面，并通过 SVGO 优化文件大小。",
+        "tagline": "Export tiny SVG files and control every aspect of how they're exported with presets. Powered by svgo",
+        "keywords": [
+          "SVG 导出",
+          "SVG 优化",
+          "导出预设",
+          "精灵图",
+          "SVGO 优化"
+        ]
+      }
     }
   ]
 }
