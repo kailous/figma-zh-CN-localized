@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "version": 4,
-  "updated_at": "2026-12-27T08:57:15.827Z",
+  "version": 5,
+  "updated_at": "2026-12-27T09:08:02.629Z",
   "dictionaries": {
     "plugins.json": {
-      "version": 1,
-      "updated_at": "2026-12-26T08:44:28.824Z",
-      "sha256": "72c67abead2d898c767e1dd85751b5e8c73b22dfb1f770979f9e5c96ea75a149"
+      "version": 2,
+      "updated_at": "2026-12-27T09:08:02.584Z",
+      "sha256": "838684c9574ab93c7a0d6d70ecbba1633602a2e157db418f5f4a4473562f046e"
     },
     "plugin-history.json": {
-      "version": 1,
-      "updated_at": "2026-12-26T08:44:28.829Z",
-      "sha256": "fa6cf622dabe0270a88385e32cc9a6b3f172f549f48d04c510ec12ac7b017c42"
+      "version": 2,
+      "updated_at": "2026-12-27T09:08:02.609Z",
+      "sha256": "1e5876b16822080cef150c37f927a9b19c106e1276d6103ae062485004cd5ca0"
     },
     "fonts.json": {
       "version": 4,

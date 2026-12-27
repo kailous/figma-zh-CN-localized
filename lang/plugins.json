@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "c9b816546681fa5db11b3f758e9cf5b45b76cca5c5a0aedaed34751378a15c3a",
+  "version": "e95816447979793dbe948f8ceb794c98e7af7dbdc6ec3aeff3f2caeef6aa3ff4",
   "plugins": {
     "1026141971534783843": {
       "zh": "三维波浪",
@@ -113,6 +113,21 @@
         "矢量图"
       ],
       "revision": 2
+    },
+    "1572154114070473035": {
+      "zh": "阴影工厂",
+      "name": "Shadow Factory - Beautiful Smooth Stacked Shadows for Real Depth",
+      "creator": "bravesoft株式会社",
+      "shortZh": "创建平滑叠加的精美阴影，呈现真实深度。",
+      "tagline": "**Beautiful Smooth Stacked Shadows for Real Depth**",
+      "keywords": [
+        "投影",
+        "缓动",
+        "阴影效果",
+        "逼真阴影",
+        "叠加阴影"
+      ],
+      "revision": 1
     }
   }
 }

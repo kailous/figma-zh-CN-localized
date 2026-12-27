@@ -163,6 +163,25 @@
           "矢量图"
         ]
       }
+    },
+    {
+      "id": "1572154114070473035",
+      "revision": 1,
+      "state": "published",
+      "record": {
+        "zh": "阴影工厂",
+        "name": "Shadow Factory - Beautiful Smooth Stacked Shadows for Real Depth",
+        "creator": "bravesoft株式会社",
+        "shortZh": "创建平滑叠加的精美阴影，呈现真实深度。",
+        "tagline": "**Beautiful Smooth Stacked Shadows for Real Depth**",
+        "keywords": [
+          "投影",
+          "缓动",
+          "阴影效果",
+          "逼真阴影",
+          "叠加阴影"
+        ]
+      }
     }
   ]
 }
