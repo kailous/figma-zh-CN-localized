@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "5c8cdc8a318db54b800b56c93e83647b011a90327e7b9b599b5df12788654519",
+  "version": "b639f447d310ecbc82441bba9217e654c6bf7e2dc2bf4e07da1be2041fcbde89",
   "plugins": {
     "1026141971534783843": {
       "zh": "三维波浪",
@@ -126,6 +126,21 @@
         "阴影效果",
         "逼真阴影",
         "叠加阴影"
+      ],
+      "revision": 1
+    },
+    "731627216655469013": {
+      "zh": "内容素材库",
+      "name": "Content Reel",
+      "creator": "Eugene Gavriloff",
+      "shortZh": "调用文本、图片和图标，提高布局设计效率。",
+      "tagline": "Design layouts more efficiently by pulling text strings, images, and icons.",
+      "keywords": [
+        "内容素材",
+        "文本",
+        "图片",
+        "图标",
+        "布局设计"
       ],
       "revision": 1
     }
