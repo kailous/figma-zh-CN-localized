@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "e95816447979793dbe948f8ceb794c98e7af7dbdc6ec3aeff3f2caeef6aa3ff4",
+  "version": "5c8cdc8a318db54b800b56c93e83647b011a90327e7b9b599b5df12788654519",
   "plugins": {
     "1026141971534783843": {
       "zh": "三维波浪",
@@ -100,19 +100,19 @@
       "revision": 1
     },
     "809860933081065308": {
-      "zh": "Lottie 交互动画导出",
+      "zh": "Lottie 动画发现、创建与导出",
       "name": "LottieFiles - Discover, Create & Export Lottie animations",
       "creator": "LottieFiles",
-      "shortZh": "将 Figma 原型交互导出为可用于网页、iOS、Android 等平台的 dotLottie 交互动画，无需重新制作或使用新工具。",
-      "tagline": "Your Figma prototype interactions now export as production-ready interactive animations. One dotLottie file that works across web, iOS, Android and more. No rebuilding. No new tool.",
+      "shortZh": "使用 Lottie 动画为您的设计增添动态效果",
+      "tagline": "Animate Your Designs with Lottie Animations",
       "keywords": [
-        "动画",
-        "交互",
+        "Lottie 动画",
+        "交互动画",
         "原型导出",
-        "Lottie动画",
-        "矢量图"
+        "SVG 矢量",
+        "用户体验"
       ],
-      "revision": 2
+      "revision": 3
     },
     "1572154114070473035": {
       "zh": "阴影工厂",

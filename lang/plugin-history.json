@@ -182,6 +182,25 @@
           "叠加阴影"
         ]
       }
+    },
+    {
+      "id": "809860933081065308",
+      "revision": 3,
+      "state": "published",
+      "record": {
+        "zh": "Lottie 动画发现、创建与导出",
+        "name": "LottieFiles - Discover, Create & Export Lottie animations",
+        "creator": "LottieFiles",
+        "shortZh": "使用 Lottie 动画为您的设计增添动态效果",
+        "tagline": "Animate Your Designs with Lottie Animations",
+        "keywords": [
+          "Lottie 动画",
+          "交互动画",
+          "原型导出",
+          "SVG 矢量",
+          "用户体验"
+        ]
+      }
     }
   ]
 }
