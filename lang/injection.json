@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "rules": {
+    "relative_time": {
+      "enabled": true,
+      "styles": [
+        "long"
+      ]
+    }
+  },
+  "dictionary": {
+    "relative_time_locales": {
+      "en": "zh-CN"
+    }
+  }
+}

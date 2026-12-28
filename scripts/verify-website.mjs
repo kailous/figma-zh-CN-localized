@@ -4,7 +4,7 @@ import {setTimeout as sleep} from 'node:timers/promises';
 import assert from 'node:assert/strict';
 const expected=JSON.parse(readFileSync('lang/manifest.json','utf8'));
 const site='https://figcn.rainforest.org.cn';
-const files=['plugins.json','plugin-history.json','fonts.json'];
+const files=['plugins.json','plugin-history.json','fonts.json','injection.json'];
 async function get(path,headers={}){
   const r=await fetch(site+path,{headers,redirect:'error',signal:AbortSignal.timeout(13000)});
   if(!r.ok)throw Error(path+' returned '+r.status);

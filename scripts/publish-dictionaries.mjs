@@ -47,7 +47,12 @@ export function merge(release,archive,rules,queue){
   }
 }
 export function writeRelease(data){
-  const files=['plugins.json','plugin-history.json','fonts.json'];
+  const files=['plugins.json','plugin-history.json','fonts.json','injection.json'];
+  const injection=data[3];
+  const rule=injection?.rules?.relative_time;
+  assert(injection?.schema===1 && typeof rule?.enabled==='boolean' &&
+    Array.isArray(rule.styles) && rule.styles.every(s=>['long','short','narrow'].includes(s)) &&
+    injection.dictionary?.relative_time_locales?.en==='zh-CN', 'Invalid injection dictionary');
   const path='lang/manifest.json';
   const prior=existsSync(path)?JSON.parse(readFileSync(path)):null;
   const dictionaries={};
@@ -63,7 +68,7 @@ export function writeRelease(data){
   }
 }
 if(import.meta.url===pathToFileURL(process.argv[1]).href){
-  const data=['plugins','plugin-history','fonts'].map(f=>JSON.parse(readFileSync('lang/'+f+'.json')));
+  const data=['plugins','plugin-history','fonts','injection'].map(f=>JSON.parse(readFileSync('lang/'+f+'.json')));
   if(!process.argv.includes('--manifest-only')){
     const key=process.env.FIGCN_QUEUE_READER;
     assert(key);
